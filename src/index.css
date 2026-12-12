@@ -204,7 +204,6 @@ body.focusboard-background-gesturing .clock-editor { visibility: hidden; pointer
 .timer-task-picker__task { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; width: 100%; min-height: 60px; gap: 8px; padding: 8px 8px; color: var(--ink); text-align: left; border: 1px solid var(--line); border-radius: 14px; background: #fff; transition: border-color .2s, background-color .2s; }
 .timer-task-picker__task:hover, .timer-task-picker__task.is-selected { border-color: var(--task-primary-border); background: var(--task-primary-soft); }
 .timer-task-picker__radio { display: grid; place-items: center; width: 26px; height: 26px; color: #fff; border: 2px solid var(--task-primary-border); border-radius: 50%; background: #fff; font-size: 14px; font-weight: 900; }
-.timer-task-picker__task.is-selected .timer-task-picker__radio { background: var(--task-primary-hover); }
 .timer-task-picker__task > span:nth-child(2) { min-width: 0; }
 .timer-task-picker__task strong, .timer-task-picker__task small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .timer-task-picker__task strong { font-size: 14px; }
@@ -2156,11 +2155,11 @@ body.focusboard-background-gesturing .clock-editor { visibility: hidden; pointer
 }
 
 /* Today view: keep the daily totals and task capture ahead of the task list. */
-.task-workspace--today { color: var(--color-ink); padding: 16px 16px max(16px, env(safe-area-inset-bottom)); background: var(--color-canvas); }
+.task-workspace--today { color: var(--color-ink); background: var(--color-canvas); }
 .task-workspace--today .task-workspace__heading-main { display: grid; grid-template-columns: 38px minmax(0, 1fr) 38px; align-items: center; }
 .task-workspace--today .task-workspace__heading-main h3 { grid-column: 2; justify-self: center; margin: 0; text-align: center; }
 .task-workspace--today .task-workspace__heading-main > span { display: none; }
-.task-workspace--today .task-workspace__toolbar { gap: 8px; margin-bottom: 8px; }
+.task-workspace--today .task-workspace__toolbar { gap: 8px; margin-bottom: 16px; }
 .task-workspace--today .task-workspace__heading { margin-bottom: 0; }
 @media (min-width: 821px) {
   .task-workspace--list .task-workspace__heading-main { display: none; }
@@ -3143,7 +3142,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .timer-task-picker__heading h2, .timer-task-picker__heading span, .session-complete h2, .session-complete p, .settings-header h2, .task-drawer h2, .task-drawer h3, .task-drawer h4 { color: var(--color-ink); }
 .timer-task-picker__heading > button, .session-complete__close, .settings-header .icon-button, .task-drawer__header .icon-button { border-radius: var(--radius-m); background: var(--color-canvas); }
 .timer-task-picker__add, .timer-task-picker__task, .timer-task-picker__add input, .timer-task-picker__empty { border-color: var(--color-hairline); border-radius: var(--radius-m); background: var(--color-surface-alt); }
-.timer-task-picker__add button, .timer-task-picker__task.is-selected .timer-task-picker__radio { color: #fff; border-color: var(--color-ink); background: var(--color-ink); }
+.timer-task-picker__add button { color: #fff; border-color: var(--color-ink); background: var(--color-ink); }
 .timer-task-picker__task:hover, .timer-task-picker__task.is-selected { border-color: var(--timer-accent); background: color-mix(in srgb, var(--timer-accent) 8%, #fff); }
 
 .home-dock { display: flex; gap: 8px; padding: 8px; border: 1px solid var(--color-hairline); border-radius: var(--radius-pill); background: var(--color-paper); box-shadow: var(--shadow-subtle); backdrop-filter: none; -webkit-backdrop-filter: none; }
@@ -4060,6 +4059,14 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   border-color: transparent;
   background: color-mix(in srgb, var(--timer-accent) 10%, var(--color-paper));
 }
+.timer-task-picker__task { grid-template-columns: auto minmax(0, 1fr); }
+.timer-task-picker__complete, .timer-task-picker__start { min-height: 44px; padding: 0; color: inherit; border: 0; background: transparent; }
+.timer-task-picker__complete { display: grid; place-items: center; width: 44px; }
+.timer-task-picker__complete:disabled { opacity: .45; }
+.timer-task-picker__start { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; text-align: left; }
+.timer-task-picker__start > span { min-width: 0; }
+.timer-task-picker__start svg { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--task-primary-text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.timer-task-picker__complete:focus-visible, .timer-task-picker__start:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
 .timer-task-picker__empty {
   border: 0;

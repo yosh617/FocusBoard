@@ -334,23 +334,28 @@ describe("App", () => {
     expect(screen.getByRole("dialog", { name: "設定" })).toBeTruthy();
   });
 
-  it("selects a task from the timer setup and starts a linked focus session", () => {
+  it("starts a linked focus session from the timer task picker", () => {
     mockTasksState.tasks = [focusTask];
     mockTasksState.projects = [focusProject];
     render(<App />);
 
     fireEvent.click(screen.getByRole("button", { name: /タスクを選ぶ・追加する/ }));
     expect(screen.getByRole("dialog", { name: "取り組むタスクを選ぶ" })).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "数学の復習を選択" }));
-    fireEvent.click(screen.getByRole("button", { name: "タイマー設定をしまう" }));
-    expect(document.querySelector(".floating-timer__task")?.textContent).toBe("数学の復習");
-    fireEvent.click(screen.getByRole("button", { name: "タイマーセット" }));
     fireEvent.click(screen.getByRole("button", { name: "数学の復習を開始" }));
 
     expect(screen.queryByRole("dialog", { name: "取り組むタスクを選ぶ" })).toBeNull();
     const linkedTimer = screen.getByLabelText("数学の復習の集中タイマー");
     expect(linkedTimer.textContent).toContain("数学の復習");
     expect(linkedTimer.textContent).toContain("SESSION 1/1");
+  });
+
+  it("completes a task from the timer picker without starting the timer", () => {
+    mockTasksState.tasks = [focusTask];
+    render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: /タスクを選ぶ・追加する/ }));
+    fireEvent.click(screen.getByRole("button", { name: "数学の復習を完了" }));
+    expect(mockTasksState.toggleTask).toHaveBeenCalledWith(focusTask.id);
+    expect(screen.getByRole("dialog", { name: "取り組むタスクを選ぶ" })).toBeTruthy();
   });
 
   it("asks for a task when starting and can start the selected task directly", () => {

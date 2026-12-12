@@ -1637,13 +1637,14 @@ export function TaskDrawer({
               {!storageAvailable && <div className="task-callout" role="status"><strong>タスク保存を利用できません</strong><span>時計とタイマーはそのまま使えます。ブラウザのサイトデータ設定を確認してください。</span></div>}
             </div>
 
-            {loading ? <p className="task-empty">読み込み中...</p> : scopedTasks.length === 0 && visibleCompletedTasks.length === 0
-              ? <div className="task-empty task-empty--today">
+            {loading ? <p className="task-empty">読み込み中...</p> : <>
+            {scopedTasks.length === 0 && (visibleCompletedTasks.length === 0 || (view === "today" && !projectId)) &&
+              <div className="task-empty task-empty--today">
                   <div className="task-empty__art" aria-hidden="true"><svg viewBox="0 0 180 160"><circle className="task-empty__halo" cx="95" cy="81" r="58" /><circle className="task-empty__dot" cx="37" cy="105" r="7" /><path className="task-empty__spark" d="M145 29v13m-6.5-6.5h13" /><rect className="task-empty__paper" x="38" y="39" width="96" height="86" rx="13" transform="rotate(-4 86 82)" /><rect className="task-empty__input" x="55" y="56" width="13" height="13" rx="4" /><path className="task-empty__line" d="M77 62h39M55 83h12m10 0h39M55 101h12m10 0h28" /><circle className="task-empty__clock" cx="130" cy="111" r="17" /><path className="task-empty__clock-hand" d="M130 101v10l7 4" /></svg></div>
                   <strong>{view === "completed" ? "完了したタスクはありません" : view === "archived" ? "保管済みタスクはありません" : "タスクなし"}</strong>
                   <span>{view === "completed" ? "タスクを完了すると、ここに表示されます。" : view === "archived" ? "保管したタスクは、ここに表示されます。" : currentProject ? "上の入力欄から追加すると、このプロジェクトに表示されます。" : view === "today" ? "上の入力欄から今日のタスクを追加できます。" : "上の入力欄からタスクを追加できます。"}</span>
-                </div>
-              : <div className={`task-list${view === "today" && !projectId ? " task-list--today" : ""}`} aria-label="タスク一覧">
+                </div>}
+            {(scopedTasks.length > 0 || visibleCompletedTasks.length > 0) && <div className={`task-list${view === "today" && !projectId ? " task-list--today" : ""}`} aria-label="タスク一覧">
                 {taskSections.map((section) => (
                   <section className={`task-list__section${view === "completed" ? " task-list__section--day" : ""}`} aria-label={section.label} key={section.key}>
                     {(view === "today" && !projectId ? section.key === "today-overdue" : taskSections.length > 1 || view === "completed") && (
@@ -1668,7 +1669,7 @@ export function TaskDrawer({
                 </button>
                 {showTodayCompleted && <div className="task-list__section-items">{visibleCompletedTasks.map(renderTaskRow)}</div>}
               </section>}
-              </div>}
+              </div>}</>}
             </div>
             {(projectId || (view !== "completed" && view !== "archived")) && (
               <fieldset className="task-capture__settings" id="task-quick-add-details" aria-labelledby="task-capture-settings-heading" role="region" disabled={quickAddPending}>

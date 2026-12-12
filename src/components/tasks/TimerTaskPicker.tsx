@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { ProjectRecord } from "../../types/project";
 import type { TaskRecord } from "../../types/task";
 
-type PickerIntent = "select" | "start";
+type PickerIntent = "select" | "start" | "next";
 
 type Props = {
   open: boolean;
@@ -12,6 +12,7 @@ type Props = {
   selectedTaskId: string | null;
   storageAvailable: boolean;
   onAddTask: (title: string) => Promise<string | null>;
+  onComplete: (taskId: string) => Promise<boolean>;
   onSelect: (taskId: string) => void;
   onStart: (taskId: string | null) => void;
   onClose: () => void;
@@ -34,6 +35,7 @@ export function TimerTaskPicker({
   selectedTaskId,
   storageAvailable,
   onAddTask,
+  onComplete,
   onSelect,
   onStart,
   onClose
@@ -123,18 +125,16 @@ export function TimerTaskPicker({
             {tasks.map((task) => {
               const selected = task.id === selectedTaskId;
               return (
-                <button
+                <div
                   className={selected ? "timer-task-picker__task is-selected" : "timer-task-picker__task"}
-                  type="button"
-                  aria-pressed={selected}
-                  onClick={() => chooseTask(task.id)}
-                  aria-label={`${task.title}${intent === "start" ? "を開始" : "を選択"}`}
                   key={task.id}
                 >
-                  <span className="timer-task-picker__radio" aria-hidden="true">{selected ? "✓" : ""}</span>
-                  <span><strong>{task.title}</strong><small>{taskMeta(task, projects)}</small></span>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d={intent === "start" ? "m9 6 9 6-9 6V6Z" : "m9 5 7 7-7 7"} /></svg>
-                </button>
+                  <button className="timer-task-picker__complete" type="button" aria-label={`${task.title}を完了`} disabled={!storageAvailable} onClick={() => void onComplete(task.id)}><span className="timer-task-picker__radio" aria-hidden="true" /></button>
+                  <button className="timer-task-picker__start" type="button" aria-label={`${task.title}${intent === "next" ? "を選択" : "を開始"}`} aria-pressed={intent === "next" ? selected : undefined} onClick={() => intent === "next" ? onSelect(task.id) : onStart(task.id)}>
+                    <span><strong>{task.title}</strong><small>{taskMeta(task, projects)}</small></span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+                  </button>
+                </div>
               );
             })}
           </div>

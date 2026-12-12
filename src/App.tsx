@@ -653,12 +653,13 @@ export default function App() {
       {liveMessage && <div className="toast" role="status" aria-live="polite">{liveMessage}</div>}
       <TimerTaskPicker
         open={timerTaskPickerIntent !== null}
-        intent={timerTaskPickerIntent === "start" ? "start" : "select"}
+        intent={timerTaskPickerIntent ?? "select"}
         tasks={timerTaskCandidates}
         projects={projects}
         selectedTaskId={timerTaskPickerIntent === "next" ? breakResumeTask?.id ?? null : selectedTimerTask?.id ?? null}
         storageAvailable={taskStorageAvailable}
         onAddTask={(title) => addTask({ title, dueDate: todayKey })}
+        onComplete={toggleTask}
         onSelect={(taskId) => {
           setSelectedTimerTaskId(taskId);
           if (timerTaskPickerIntent === "next") setBreakResumeTaskId(taskId);

@@ -215,6 +215,7 @@ describe("TaskDrawer", () => {
     const props = renderDrawer({ tasks: [completedTask] });
 
     expect(screen.getByText("1件のタスク")).toBeTruthy();
+    expect(screen.getByText("タスクなし")).toBeTruthy();
     const completedToggle = screen.getByRole("button", { name: "今日の完了済みタスク 1件" });
     expect(completedToggle.getAttribute("aria-expanded")).toBe("false");
     expect(screen.queryByRole("button", { name: "数学の復習を未完了に戻す" })).toBeNull();
